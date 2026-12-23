@@ -1,0 +1,6 @@
+transaction_id,date,description,amount,type,category,account,merchant,balance
+T001,2026-12-01,Swiggy Order,450,DEBIT,Food,HDFC,Swiggy,24500
+T002,2026-12-02,Salary Credit,85000,CREDIT,Salary,HDFC,Employer,109500
+T003,2026-12-03,Electricity Bill,2200,DEBIT,Utilities,HDFC,KSEB,107300
+T004,2026-12-04,Amazon Purchase,3500,DEBIT,Shopping,HDFC,Amazon,103800
+T005,2026-12-05,Restaurant,1200,DEBIT,Food,HDFC,Restaurant,102600

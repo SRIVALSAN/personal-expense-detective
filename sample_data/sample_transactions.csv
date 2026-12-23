@@ -1,0 +1,204 @@
+transaction_id,date,description,amount,type,category,account,merchant,balance
+T0001,2026-09-01,BigBasket groceries,1267.55,DEBIT,Groceries,HDFC,BigBasket,58732.45
+T0002,2026-09-01,House Rent - Landlord,22000,DEBIT,Rent,HDFC,Landlord,36732.45
+T0003,2026-09-01,Salary Credit - ACME Corp,85000,CREDIT,Salary,HDFC,ACME Corp,121732.45
+T0004,2026-09-01,Uber Trip,444.59,DEBIT,Transport,ICICI Card,Uber,121287.86
+T0005,2026-09-02,Uber Trip,318.77,DEBIT,Transport,ICICI Card,Uber,120969.09
+T0006,2026-09-03,Electricity Bill KSEB,1823.84,DEBIT,Utilities,HDFC,KSEB,119145.25
+T0007,2026-09-03,Swiggy Order,614.81,DEBIT,Food,ICICI Card,Swiggy,118530.44
+T0008,2026-09-04,Starbucks Order,633.02,DEBIT,Food,ICICI Card,Starbucks,117897.42
+T0009,2026-09-04,Uber Trip,472.33,DEBIT,Transport,ICICI Card,Uber,117425.09
+T0010,2026-09-05,BigBasket groceries,2097.94,DEBIT,Groceries,HDFC,BigBasket,115327.15
+T0011,2026-09-05,Car Loan EMI,12500,DEBIT,EMI & Loans,HDFC,HDFC Auto Loan,102827.15
+T0012,2026-09-05,Netflix Subscription,649,DEBIT,Subscriptions,HDFC,Netflix,102178.15
+T0013,2026-09-05,Swiggy Order,602.86,DEBIT,Food,ICICI Card,Swiggy,101575.29
+T0014,2026-09-05,Uber Trip,301.97,DEBIT,Transport,ICICI Card,Uber,101273.32
+T0015,2026-09-06,Swiggy Order,1014.06,DEBIT,Food,ICICI Card,Swiggy,100259.26
+T0016,2026-09-08,Airtel Broadband,999,DEBIT,Utilities,HDFC,Airtel,99260.26
+T0017,2026-09-08,Spotify Premium,119,DEBIT,Subscriptions,HDFC,Spotify,99141.26
+T0018,2026-09-08,Uber Trip,241.16,DEBIT,Transport,ICICI Card,Uber,98900.1
+T0019,2026-09-09,Swiggy Order,805.96,DEBIT,Food,ICICI Card,Swiggy,98094.14
+T0020,2026-09-10,Swiggy Order,355.73,DEBIT,Food,ICICI Card,Swiggy,97738.41
+T0021,2026-09-11,Uber Trip,403.99,DEBIT,Transport,ICICI Card,Uber,97334.42
+T0022,2026-09-12,Gym Membership - FitZone,1500,DEBIT,Health,HDFC,FitZone,95834.42
+T0023,2026-09-12,Zomato Order,498.7,DEBIT,Food,ICICI Card,Zomato,95335.72
+T0024,2026-09-13,BigBasket groceries,1336.27,DEBIT,Groceries,HDFC,BigBasket,93999.45
+T0025,2026-09-13,Swiggy Order,558.43,DEBIT,Food,ICICI Card,Swiggy,93441.02
+T0026,2026-09-13,Uber Trip,234.39,DEBIT,Transport,ICICI Card,Uber,93206.63
+T0027,2026-09-14,Starbucks Order,507.16,DEBIT,Food,ICICI Card,Starbucks,92699.47
+T0028,2026-09-15,SIP Mutual Fund,5000,DEBIT,Investments,HDFC,Groww,87699.47
+T0029,2026-09-15,Transfer to savings - self transfer,10000,DEBIT,Transfer,HDFC,Self,77699.47
+T0030,2026-09-15,Zomato Order,734.24,DEBIT,Food,ICICI Card,Zomato,76965.23
+T0031,2026-09-16,Starbucks Order,485.3,DEBIT,Food,ICICI Card,Starbucks,76479.93
+T0032,2026-09-16,Uber Trip,347.41,DEBIT,Transport,ICICI Card,Uber,76132.52
+T0033,2026-09-17,Uber Trip,213.99,DEBIT,Transport,ICICI Card,Uber,75918.53
+T0034,2026-09-19,Amazon Purchase,3022.53,DEBIT,Shopping,ICICI Card,Amazon,72896.0
+T0035,2026-09-19,Starbucks Order,831.49,DEBIT,Food,ICICI Card,Starbucks,72064.51
+T0036,2026-09-20,Amazon Purchase,3027.32,DEBIT,Shopping,ICICI Card,Amazon,69037.19
+T0037,2026-09-20,Google One storage,130,DEBIT,Subscriptions,HDFC,Google One,68907.19
+T0038,2026-09-20,Swiggy Order,1049.42,DEBIT,Food,ICICI Card,Swiggy,67857.77
+T0039,2026-09-20,Uber Trip,213.26,DEBIT,Transport,ICICI Card,Uber,67644.51
+T0040,2026-09-22,Swiggy Order,797.09,DEBIT,Food,ICICI Card,Swiggy,66847.42
+T0041,2026-09-22,Uber Trip,299.57,DEBIT,Transport,ICICI Card,Uber,66547.85
+T0042,2026-09-23,Swiggy Order,639.31,DEBIT,Food,ICICI Card,Swiggy,65908.54
+T0043,2026-09-23,Uber Trip,295.19,DEBIT,Transport,ICICI Card,Uber,65613.35
+T0044,2026-09-24,Uber Trip,246.35,DEBIT,Transport,ICICI Card,Uber,65367.0
+T0045,2026-09-25,BigBasket groceries,2044.24,DEBIT,Groceries,HDFC,BigBasket,63322.76
+T0046,2026-09-26,Movie tickets BookMyShow,822.14,DEBIT,Entertainment,ICICI Card,BookMyShow,62500.62
+T0047,2026-09-26,Uber Trip,413.9,DEBIT,Transport,ICICI Card,Uber,62086.72
+T0048,2026-09-27,Zomato Order,1195.31,DEBIT,Food,ICICI Card,Zomato,60891.41
+T0049,2026-09-29,Zomato Order,396.05,DEBIT,Food,ICICI Card,Zomato,60495.36
+T0050,2026-09-30,Uber Trip,176.96,DEBIT,Transport,ICICI Card,Uber,60318.4
+T0051,2026-09-30,Zomato Order,254.67,DEBIT,Food,ICICI Card,Zomato,60063.73
+T0052,2026-10-01,BigBasket groceries,1937.26,DEBIT,Groceries,HDFC,BigBasket,58126.47
+T0053,2026-10-01,House Rent - Landlord,22000,DEBIT,Rent,HDFC,Landlord,36126.47
+T0054,2026-10-01,Salary Credit - ACME Corp,85000,CREDIT,Salary,HDFC,ACME Corp,121126.47
+T0055,2026-10-01,Swiggy Order,296.06,DEBIT,Food,ICICI Card,Swiggy,120830.41
+T0056,2026-10-01,Uber Trip,202.92,DEBIT,Transport,ICICI Card,Uber,120627.49
+T0057,2026-10-03,BigBasket groceries,964.78,DEBIT,Groceries,HDFC,BigBasket,119662.71
+T0058,2026-10-03,Electricity Bill KSEB,2427.7,DEBIT,Utilities,HDFC,KSEB,117235.01
+T0059,2026-10-04,Amazon Purchase,1170.57,DEBIT,Shopping,ICICI Card,Amazon,116064.44
+T0060,2026-10-04,Swiggy Order,405.16,DEBIT,Food,ICICI Card,Swiggy,115659.28
+T0061,2026-10-05,BigBasket groceries,2369.55,DEBIT,Groceries,HDFC,BigBasket,113289.73
+T0062,2026-10-05,Car Loan EMI,12500,DEBIT,EMI & Loans,HDFC,HDFC Auto Loan,100789.73
+T0063,2026-10-05,Netflix Subscription,649,DEBIT,Subscriptions,HDFC,Netflix,100140.73
+T0064,2026-10-05,Zomato Order,431.05,DEBIT,Food,ICICI Card,Zomato,99709.68
+T0065,2026-10-06,Uber Trip,549.71,DEBIT,Transport,ICICI Card,Uber,99159.97
+T0066,2026-10-08,Airtel Broadband,999,DEBIT,Utilities,HDFC,Airtel,98160.97
+T0067,2026-10-08,BigBasket groceries,1625.59,DEBIT,Groceries,HDFC,BigBasket,96535.38
+T0068,2026-10-08,Spotify Premium,119,DEBIT,Subscriptions,HDFC,Spotify,96416.38
+T0069,2026-10-08,Uber Trip,310.42,DEBIT,Transport,ICICI Card,Uber,96105.96
+T0070,2026-10-09,Starbucks Order,251.4,DEBIT,Food,ICICI Card,Starbucks,95854.56
+T0071,2026-10-11,Starbucks Order,490.87,DEBIT,Food,ICICI Card,Starbucks,95363.69
+T0072,2026-10-12,BigBasket groceries,1793.1,DEBIT,Groceries,HDFC,BigBasket,93570.59
+T0073,2026-10-12,Gym Membership - FitZone,1500,DEBIT,Health,HDFC,FitZone,92070.59
+T0074,2026-10-13,BigBasket groceries,2433.32,DEBIT,Groceries,HDFC,BigBasket,89637.27
+T0075,2026-10-13,Uber Trip,224.33,DEBIT,Transport,ICICI Card,Uber,89412.94
+T0076,2026-10-14,Uber Trip,197.95,DEBIT,Transport,ICICI Card,Uber,89214.99
+T0077,2026-10-15,BigBasket groceries,1810.68,DEBIT,Groceries,HDFC,BigBasket,87404.31
+T0078,2026-10-15,SIP Mutual Fund,5000,DEBIT,Investments,HDFC,Groww,82404.31
+T0079,2026-10-15,Transfer to savings - self transfer,10000,DEBIT,Transfer,HDFC,Self,72404.31
+T0080,2026-10-16,BigBasket groceries,2017.53,DEBIT,Groceries,HDFC,BigBasket,70386.78
+T0081,2026-10-16,Swiggy Order,857.56,DEBIT,Food,ICICI Card,Swiggy,69529.22
+T0082,2026-10-16,Uber Trip,308.31,DEBIT,Transport,ICICI Card,Uber,69220.91
+T0083,2026-10-17,Amazon Purchase,2674.06,DEBIT,Shopping,ICICI Card,Amazon,66546.85
+T0084,2026-10-17,Swiggy Order,766.07,DEBIT,Food,ICICI Card,Swiggy,65780.78
+T0085,2026-10-18,Amazon Purchase,2033.65,DEBIT,Shopping,ICICI Card,Amazon,63747.13
+T0086,2026-10-18,BigBasket groceries,1393.32,DEBIT,Groceries,HDFC,BigBasket,62353.81
+T0087,2026-10-18,Flight tickets IndiGo,14800,DEBIT,Travel,ICICI Card,IndiGo,47553.81
+T0088,2026-10-18,Uber Trip,247.71,DEBIT,Transport,ICICI Card,Uber,47306.1
+T0089,2026-10-18,Zomato Order,810.36,DEBIT,Food,ICICI Card,Zomato,46495.74
+T0090,2026-10-19,Swiggy Order,684.11,DEBIT,Food,ICICI Card,Swiggy,45811.63
+T0091,2026-10-20,Google One storage,130,DEBIT,Subscriptions,HDFC,Google One,45681.63
+T0092,2026-10-20,Zomato Order,421.9,DEBIT,Food,ICICI Card,Zomato,45259.73
+T0093,2026-10-21,Swiggy Order,643.14,DEBIT,Food,ICICI Card,Swiggy,44616.59
+T0094,2026-10-21,Uber Trip,403.7,DEBIT,Transport,ICICI Card,Uber,44212.89
+T0095,2026-10-22,Starbucks Order,413.23,DEBIT,Food,ICICI Card,Starbucks,43799.66
+T0096,2026-10-22,Uber Trip,403.71,DEBIT,Transport,ICICI Card,Uber,43395.95
+T0097,2026-10-23,BigBasket groceries,1367.05,DEBIT,Groceries,HDFC,BigBasket,42028.9
+T0098,2026-10-23,Uber Trip,541.92,DEBIT,Transport,ICICI Card,Uber,41486.98
+T0099,2026-10-24,Refund - Amazon return,2100,CREDIT,Refund,ICICI Card,Amazon,43586.98
+T0100,2026-10-24,Starbucks Order,852.03,DEBIT,Food,ICICI Card,Starbucks,42734.95
+T0101,2026-10-24,Uber Trip,180.1,DEBIT,Transport,ICICI Card,Uber,42554.85
+T0102,2026-10-25,BigBasket groceries,1016.66,DEBIT,Groceries,HDFC,BigBasket,41538.19
+T0103,2026-10-25,Swiggy Order,880.08,DEBIT,Food,ICICI Card,Swiggy,40658.11
+T0104,2026-10-26,Uber Trip,249.81,DEBIT,Transport,ICICI Card,Uber,40408.3
+T0105,2026-10-27,Starbucks Order,882.99,DEBIT,Food,ICICI Card,Starbucks,39525.31
+T0106,2026-10-28,BigBasket groceries,2052.16,DEBIT,Groceries,HDFC,BigBasket,37473.15
+T0107,2026-10-28,Interest credit savings,371.02,CREDIT,Interest,HDFC,HDFC Bank,37844.17
+T0108,2026-10-28,Zomato Order,822.92,DEBIT,Food,ICICI Card,Zomato,37021.25
+T0109,2026-10-31,Amazon Purchase,3283.71,DEBIT,Shopping,ICICI Card,Amazon,33737.54
+T0110,2026-10-31,BigBasket groceries,2188.2,DEBIT,Groceries,HDFC,BigBasket,31549.34
+T0111,2026-10-31,Swiggy Order,1131.32,DEBIT,Food,ICICI Card,Swiggy,30418.02
+T0112,2026-11-01,House Rent - Landlord,22000,DEBIT,Rent,HDFC,Landlord,8418.02
+T0113,2026-11-01,Salary Credit - ACME Corp,85000,CREDIT,Salary,HDFC,ACME Corp,93418.02
+T0114,2026-11-01,Uber Trip,459.33,DEBIT,Transport,ICICI Card,Uber,92958.69
+T0115,2026-11-01,Zomato Order,712.6,DEBIT,Food,ICICI Card,Zomato,92246.09
+T0116,2026-11-03,Electricity Bill KSEB,1822.08,DEBIT,Utilities,HDFC,KSEB,90424.01
+T0117,2026-11-04,BigBasket groceries,1814.17,DEBIT,Groceries,HDFC,BigBasket,88609.84
+T0118,2026-11-05,Car Loan EMI,12500,DEBIT,EMI & Loans,HDFC,HDFC Auto Loan,76109.84
+T0119,2026-11-05,Netflix Subscription,649,DEBIT,Subscriptions,HDFC,Netflix,75460.84
+T0120,2026-11-06,Uber Trip,520.23,DEBIT,Transport,ICICI Card,Uber,74940.61
+T0121,2026-11-06,Zomato Order,415.57,DEBIT,Food,ICICI Card,Zomato,74525.04
+T0122,2026-11-07,Amazon Purchase,3468.05,DEBIT,Shopping,ICICI Card,Amazon,71056.99
+T0123,2026-11-07,BigBasket groceries,1929.2,DEBIT,Groceries,HDFC,BigBasket,69127.79
+T0124,2026-11-07,Zomato Order,681.44,DEBIT,Food,ICICI Card,Zomato,68446.35
+T0125,2026-11-08,Airtel Broadband,999,DEBIT,Utilities,HDFC,Airtel,67447.35
+T0126,2026-11-08,Movie tickets BookMyShow,931.94,DEBIT,Entertainment,ICICI Card,BookMyShow,66515.41
+T0127,2026-11-08,Spotify Premium,119,DEBIT,Subscriptions,HDFC,Spotify,66396.41
+T0128,2026-11-08,Swiggy Order,956.87,DEBIT,Food,ICICI Card,Swiggy,65439.54
+T0129,2026-11-09,Diwali shopping - Myntra,9800,DEBIT,Shopping,ICICI Card,Myntra,55639.54
+T0130,2026-11-09,Zomato Order,650.08,DEBIT,Food,ICICI Card,Zomato,54989.46
+T0131,2026-11-10,Swiggy Order,386.62,DEBIT,Food,ICICI Card,Swiggy,54602.84
+T0132,2026-11-11,BigBasket groceries,1604.42,DEBIT,Groceries,HDFC,BigBasket,52998.42
+T0133,2026-11-11,Starbucks Order,537.4,DEBIT,Food,ICICI Card,Starbucks,52461.02
+T0134,2026-11-12,BigBasket groceries,944.15,DEBIT,Groceries,HDFC,BigBasket,51516.87
+T0135,2026-11-12,Gym Membership - FitZone,1500,DEBIT,Health,HDFC,FitZone,50016.87
+T0136,2026-11-14,Amazon Purchase,1356.95,DEBIT,Shopping,ICICI Card,Amazon,48659.92
+T0137,2026-11-14,Uber Trip,229.65,DEBIT,Transport,ICICI Card,Uber,48430.27
+T0138,2026-11-15,Amazon Purchase,2937.24,DEBIT,Shopping,ICICI Card,Amazon,45493.03
+T0139,2026-11-15,BigBasket groceries,1504.55,DEBIT,Groceries,HDFC,BigBasket,43988.48
+T0140,2026-11-15,SIP Mutual Fund,5000,DEBIT,Investments,HDFC,Groww,38988.48
+T0141,2026-11-15,Transfer to savings - self transfer,10000,DEBIT,Transfer,HDFC,Self,28988.48
+T0142,2026-11-16,Swiggy Order,830.23,DEBIT,Food,ICICI Card,Swiggy,28158.25
+T0143,2026-11-17,BigBasket groceries,2166.99,DEBIT,Groceries,HDFC,BigBasket,25991.26
+T0144,2026-11-18,BigBasket groceries,1026.68,DEBIT,Groceries,HDFC,BigBasket,24964.58
+T0145,2026-11-18,Zomato Order,846.36,DEBIT,Food,ICICI Card,Zomato,24118.22
+T0146,2026-11-20,Google One storage,130,DEBIT,Subscriptions,HDFC,Google One,23988.22
+T0147,2026-11-21,Movie tickets BookMyShow,1089.2,DEBIT,Entertainment,ICICI Card,BookMyShow,22899.02
+T0148,2026-11-22,Zomato Order,1114.28,DEBIT,Food,ICICI Card,Zomato,21784.74
+T0149,2026-11-23,Swiggy Order,402.42,DEBIT,Food,ICICI Card,Swiggy,21382.32
+T0150,2026-11-24,Zomato Order,400.32,DEBIT,Food,ICICI Card,Zomato,20982.0
+T0151,2026-11-25,Starbucks Order,465.07,DEBIT,Food,ICICI Card,Starbucks,20516.93
+T0152,2026-11-25,Uber Trip,483.16,DEBIT,Transport,ICICI Card,Uber,20033.77
+T0153,2026-11-26,Swiggy Order,806.88,DEBIT,Food,ICICI Card,Swiggy,19226.89
+T0154,2026-11-27,Swiggy Order,444.1,DEBIT,Food,ICICI Card,Swiggy,18782.79
+T0155,2026-11-29,BigBasket groceries,1371.42,DEBIT,Groceries,HDFC,BigBasket,17411.37
+T0156,2026-11-29,Movie tickets BookMyShow,773.91,DEBIT,Entertainment,ICICI Card,BookMyShow,16637.46
+T0157,2026-11-29,Swiggy Order,746.61,DEBIT,Food,ICICI Card,Swiggy,15890.85
+T0158,2026-11-30,Swiggy Order,839.5,DEBIT,Food,ICICI Card,Swiggy,15051.35
+T0159,2026-12-01,House Rent - Landlord,22000,DEBIT,Rent,HDFC,Landlord,-6948.65
+T0160,2026-12-01,Salary Credit - ACME Corp,85000,CREDIT,Salary,HDFC,ACME Corp,78051.35
+T0161,2026-12-01,Starbucks Order,456.58,DEBIT,Food,ICICI Card,Starbucks,77594.77
+T0162,2026-12-01,Uber Trip,301.64,DEBIT,Transport,ICICI Card,Uber,77293.13
+T0163,2026-12-02,Swiggy Order,633.66,DEBIT,Food,ICICI Card,Swiggy,76659.47
+T0164,2026-12-02,Uber Trip,530.48,DEBIT,Transport,ICICI Card,Uber,76128.99
+T0165,2026-12-03,Electricity Bill KSEB,2137.25,DEBIT,Utilities,HDFC,KSEB,73991.74
+T0166,2026-12-04,BigBasket groceries,2427.39,DEBIT,Groceries,HDFC,BigBasket,71564.35
+T0167,2026-12-04,Swiggy Order,534.25,DEBIT,Food,ICICI Card,Swiggy,71030.1
+T0168,2026-12-04,Uber Trip,162.41,DEBIT,Transport,ICICI Card,Uber,70867.69
+T0169,2026-12-05,BigBasket groceries,1605.05,DEBIT,Groceries,HDFC,BigBasket,69262.64
+T0170,2026-12-05,Car Loan EMI,12500,DEBIT,EMI & Loans,HDFC,HDFC Auto Loan,56762.64
+T0171,2026-12-05,Netflix Subscription,649,DEBIT,Subscriptions,HDFC,Netflix,56113.64
+T0172,2026-12-05,Swiggy Order,1235.81,DEBIT,Food,ICICI Card,Swiggy,54877.83
+T0173,2026-12-05,Uber Trip,529.1,DEBIT,Transport,ICICI Card,Uber,54348.73
+T0174,2026-12-06,BigBasket groceries,1328.77,DEBIT,Groceries,HDFC,BigBasket,53019.96
+T0175,2026-12-06,Swiggy Order,1428.02,DEBIT,Food,ICICI Card,Swiggy,51591.94
+T0176,2026-12-08,Airtel Broadband,999,DEBIT,Utilities,HDFC,Airtel,50592.94
+T0177,2026-12-08,Spotify Premium,119,DEBIT,Subscriptions,HDFC,Spotify,50473.94
+T0178,2026-12-08,Zomato Order,426.92,DEBIT,Food,ICICI Card,Zomato,50047.02
+T0179,2026-12-09,BigBasket groceries,2472.54,DEBIT,Groceries,HDFC,BigBasket,47574.48
+T0180,2026-12-10,BigBasket groceries,1900.82,DEBIT,Groceries,HDFC,BigBasket,45673.66
+T0181,2026-12-10,Starbucks Order,917.98,DEBIT,Food,ICICI Card,Starbucks,44755.68
+T0182,2026-12-10,Uber Trip,318.02,DEBIT,Transport,ICICI Card,Uber,44437.66
+T0183,2026-12-11,Starbucks Order,1180.59,DEBIT,Food,ICICI Card,Starbucks,43257.07
+T0184,2026-12-12,Gym Membership - FitZone,1500,DEBIT,Health,HDFC,FitZone,41757.07
+T0185,2026-12-12,Starbucks Order,688.88,DEBIT,Food,ICICI Card,Starbucks,41068.19
+T0186,2026-12-13,iPhone purchase - Apple Store,79900,DEBIT,Shopping,ICICI Card,Apple Store,-38831.81
+T0187,2026-12-14,Swiggy Order,582.26,DEBIT,Food,ICICI Card,Swiggy,-39414.07
+T0188,2026-12-15,SIP Mutual Fund,5000,DEBIT,Investments,HDFC,Groww,-44414.07
+T0189,2026-12-15,Transfer to savings - self transfer,10000,DEBIT,Transfer,HDFC,Self,-54414.07
+T0190,2026-12-16,BigBasket groceries,2156.32,DEBIT,Groceries,HDFC,BigBasket,-56570.39
+T0191,2026-12-16,Credit card payment,45000,DEBIT,Transfer,HDFC,ICICI Card Payment,-101570.39
+T0192,2026-12-16,Swiggy Order,497.06,DEBIT,Food,ICICI Card,Swiggy,-102067.45
+T0193,2026-12-17,Uber Trip,154.06,DEBIT,Transport,ICICI Card,Uber,-102221.51
+T0194,2026-12-18,BigBasket groceries,2024.13,DEBIT,Groceries,HDFC,BigBasket,-104245.64
+T0195,2026-12-19,Swiggy Order - party,6200,DEBIT,Food,ICICI Card,Swiggy,-110445.64
+T0196,2026-12-20,BigBasket groceries,1928.73,DEBIT,Groceries,HDFC,BigBasket,-112374.37
+T0197,2026-12-20,Freelance payment received,15000,CREDIT,Income,HDFC,Client XYZ,-97374.37
+T0198,2026-12-20,Google One storage,130,DEBIT,Subscriptions,HDFC,Google One,-97504.37
+T0199,2026-12-20,Zomato Order,969.31,DEBIT,Food,ICICI Card,Zomato,-98473.68
+T0200,2026-12-21,Refund - Swiggy cancelled order,450,CREDIT,Refund,ICICI Card,Swiggy,-98023.68
+T0201,2026-12-22,BigBasket groceries,1127.39,DEBIT,Groceries,HDFC,BigBasket,-99151.07
+T0202,2026-12-22,Swiggy Order,558.11,DEBIT,Food,ICICI Card,Swiggy,-99709.18
+T0203,2026-12-22,Uber Trip,364.35,DEBIT,Transport,ICICI Card,Uber,-100073.53
