@@ -117,3 +117,26 @@ def test_no_data_short_circuits():
     provider = ScriptedProvider([])
     resp = AgentEngine(settings(), provider).run("anything", None)
     assert resp.status == "unable_to_answer" and provider.calls == []
+
+
+def test_follow_up_carries_full_past_interaction_and_trace_shows_reason_and_result(loaded):
+    final = {"status": "completed", "response_type": "analysis", "summary": "ok", "insights": [], "charts": [], "tables": [],
+             "follow_up_questions": [], "limitations": [], "clarification_question": None}
+    p1 = ScriptedProvider([[("get_transaction_summary", {"reason": "Need overall totals", "start_date": None,
+                                                          "end_date": None, "account": None})], json.dumps(final)])
+    r1 = AgentEngine(settings(), p1).run("Give me a summary", None)
+    tool_step = next(t for t in r1.trace if t.kind == "tool")
+    assert tool_step.reason == "Need overall totals"
+    assert tool_step.result["transaction_count"] == 203  # real tool output shown in the chain
+    assert "reason" not in (tool_step.arguments or {})  # stripped before the tool ran
+
+    p2 = ScriptedProvider([json.dumps({**final, "summary": "follow-up"})])
+    AgentEngine(settings(), p2).run("And what about December?", r1.conversation_id)
+    sent = p2.calls[0]["messages"]
+    roles = [m["role"] for m in sent]
+    # system, Q1, model tool call, tool result, final answer 1, Q2
+    assert roles == ["system", "user", "assistant", "tool", "assistant", "user"]
+    assert sent[1]["content"] == "Give me a summary" and sent[-1]["content"] == "And what about December?"
+    assert sent[2]["tool_calls"][0]["function"]["name"] == "get_transaction_summary"
+    assert json.loads(sent[3]["content"])["data"]["transaction_count"] == 203
+    assert json.loads(sent[4]["content"])["summary"] == "ok"

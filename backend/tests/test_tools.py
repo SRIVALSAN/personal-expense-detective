@@ -139,3 +139,9 @@ def test_change_direction_colouring(loaded):
     assert execute_tool("generate_chart", {**base, "chart_type": "line"}, c, 5)[0].error.code == "INVALID_CHART_CONFIG"
     stray = {**base, "color_mode": "categorical"}
     assert execute_tool("generate_chart", stray, c, 5)[0].error.code == "INVALID_CHART_CONFIG"
+
+
+def test_every_tool_requires_a_reason():
+    for spec in REGISTRY.values():
+        params = spec.definition()["parameters"]
+        assert params["properties"]["reason"]["type"] == "string" and params["required"][0] == "reason"

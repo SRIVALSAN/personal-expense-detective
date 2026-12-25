@@ -42,6 +42,27 @@ FINAL_SCHEMA = strict_schema(FinalResponse)
 TOOL_DEFINITIONS = [ToolDefinition(**spec.definition()) for spec in REGISTRY.values()]
 
 
+def _reason_of(raw_arguments: Any) -> str | None:
+    try:
+        args = json.loads(raw_arguments) if isinstance(raw_arguments, str) else raw_arguments
+    except (TypeError, json.JSONDecodeError):
+        return None
+    reason = args.get("reason") if isinstance(args, dict) else None
+    return reason.strip() if isinstance(reason, str) and reason.strip() else None
+
+
+def _preview(data: Any, max_items: int = 8) -> Any:
+    """Tool result for the reasoning chain: the real data, with long lists cut to max_items plus a count."""
+    if isinstance(data, dict):
+        return {k: _preview(v, max_items) for k, v in data.items()}
+    if isinstance(data, list):
+        out = [_preview(v, max_items) for v in data[:max_items]]
+        if len(data) > max_items:
+            out.append(f"... {len(data) - max_items} more")
+        return out
+    return data
+
+
 def _numbers(obj: Any, out: list[float]) -> list[float]:
     if isinstance(obj, bool):
         return out
@@ -89,9 +110,29 @@ class AgentEngine:
     # ------------------------------------------------------------------ history
 
     def _history(self, conversation_id: str) -> list[dict[str, Any]]:
+        """All past interaction of the conversation: every earlier question, model turn, tool call, tool result
+        and final answer, in order (the last AGENT_HISTORY_TURNS questions)."""
         turns = self.s.agent_history_turns
         if turns == 0:
             return []
+        with db.get_conn() as c:
+            run_ids = [r["run_id"] for r in c.execute(
+                "SELECT run_id, MIN(id) AS first FROM transcript WHERE conversation_id=? GROUP BY run_id ORDER BY first DESC LIMIT ?",
+                (conversation_id, turns))]
+            if run_ids:
+                marks = ",".join("?" * len(run_ids))
+                rows = c.execute(f"SELECT message FROM transcript WHERE run_id IN ({marks}) ORDER BY id", run_ids).fetchall()
+                return [self.provider.deserialize_message(r["message"]) for r in rows]
+        return self._summary_history(conversation_id, turns)
+
+    def _save_transcript(self, conversation_id: str, run_id: str, messages: list[dict[str, Any]]) -> None:
+        now = db.utcnow()
+        with db.get_conn() as c:
+            c.executemany("INSERT INTO transcript(conversation_id, run_id, message, created_at) VALUES (?,?,?,?)",
+                          [(conversation_id, run_id, self.provider.serialize_message(m), now) for m in messages])
+
+    def _summary_history(self, conversation_id: str, turns: int) -> list[dict[str, Any]]:
+        """Fallback for conversations saved before transcripts existed: questions + short answer summaries."""
         with db.get_conn() as c:
             rows = c.execute("SELECT role, content FROM messages WHERE conversation_id=? ORDER BY id DESC LIMIT ?",
                              (conversation_id, turns * 2)).fetchall()
@@ -135,6 +176,7 @@ class AgentEngine:
 
         messages: list[dict[str, Any]] = [{"role": "system", "content": build_system_prompt(df, self.s.currency)}]
         messages += self._history(conversation_id)
+        run_start = len(messages)  # everything from here on is this run's interaction
         messages.append({"role": "user", "content": question})
 
         final: FinalResponse | None = None
@@ -198,6 +240,7 @@ class AgentEngine:
                     else:
                         tool_calls += 1
                         resp, args = execute_tool(call.name, call.arguments, ctx, self.s.agent_tool_timeout_seconds)
+                    reason = _reason_of(call.arguments)
                     dur = int((time.perf_counter() - t0) * 1000)
                     db.log_tool_execution(resp.execution_id, run_id, call.name, args or call.arguments, resp.status.value,
                                           resp.error.code.value if resp.error else None, dur)
@@ -206,7 +249,8 @@ class AgentEngine:
                                            execution_id=resp.execution_id, arguments=args, status=resp.status.value,
                                            decision=AgentDecision.tool_failure if resp.status == ToolStatus.error else None,
                                            error=resp.error, duration_ms=dur,
-                                           summary=", ".join(d["dataset_id"] for d in resp.metadata.get("datasets", [])) or None))
+                                           summary=", ".join(d["dataset_id"] for d in resp.metadata.get("datasets", [])) or None,
+                                           reason=reason, result=_preview(resp.data)))
                     messages.append(self.provider.tool_result_message(call, _compact_tool_content(resp)))
                 continue
 
@@ -237,6 +281,8 @@ class AgentEngine:
                 [error_note or f"Stopped after {iterations} iteration(s) and {tool_calls} tool call(s) without a valid final response."]
                 + ([f"Tools completed: {', '.join(done)}"] if done else []),
             )
+        self._save_transcript(conversation_id, run_id,
+                              messages[run_start:] + [{"role": "assistant", "content": final.model_dump_json()}])
         return self._finish(conversation_id, run_id, question, final, ctx, trace, iterations, tool_calls, started,
                             save=True, error=error_note)
 

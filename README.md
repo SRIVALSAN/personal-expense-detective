@@ -24,8 +24,51 @@ backend/
     agent/llm_provider.py pluggable provider (Gemini implemented)
     agent/prompts.py     system prompt
   tests/                 ingestion, tools, agent-loop tests (scripted fake LLM, no network)
+  scripts/export_llm_log.py  export a conversation's full LLM interaction to Markdown
 frontend/src/            App, Upload, Dashboard, Chat, generic ChartRenderer
 sample_data/             template + generated demo data + alternative-format bank export
+llm_logs/                recorded example conversations (queries, LLM responses, tool calls, tool results)
+```
+
+## How the agent works (the short version)
+
+An LLM can't reliably add up 200 transactions, compute an 82% change or run outlier statistics. It would guess. So
+every number comes from a Python tool, and the LLM only decides **which tool to call next** and **explains the result**.
+
+1. The user's question goes to Gemini with the tool declarations (name, description, strict JSON schema).
+2. Gemini replies with a structured tool call: `function_call {id, name, args}`. Each call includes a `reason`,
+   one sentence on why it is calling that tool.
+3. The app validates the name and arguments, runs the Python function and sends the result back
+   ([engine.py](backend/app/agent/engine.py), the `while` loop in `run()`; [base.py](backend/app/tools/base.py) `execute_tool`).
+4. Repeat: Gemini sees every earlier call and result, and may call more tools or fix a failed call.
+5. Gemini returns the final answer as schema-validated JSON (summary, insights with evidence, charts, tables).
+
+Every LLM call carries **all past interaction** of the conversation, including earlier queries, LLM responses,
+tool calls, tool results and final answers, so follow-up questions build on what was already found. The chat UI
+shows the **reasoning chain** for each answer: every LLM decision, and every tool call with its reason, arguments
+and result.
+
+## Examples and LLM logs
+
+Full logs of real runs (`gemini-3.5-flash-lite`) are in [`llm_logs/`](llm_logs/). Each log lists, in order, each
+user query, each LLM response with its tool calls (arguments and reason), each tool result exactly as returned to
+the model, and the final structured answer.
+
+| # | Questions | Tools the agent used (in order) | Log |
+|---|---|---|---|
+| 1 | "How much did I spend on food in December?" then the follow-up "Which merchant made up most of that?" | Q1: `get_available_date_range` → `analyse_spending_by_category` → `generate_chart`. Q2: `find_top_merchants` → `generate_chart` | [01](llm_logs/01_food_spending_with_follow_up.md) |
+| 2 | "Compare November and December" | `compare_periods` → `generate_chart` (category spending, red/green by change) → `generate_chart` (income vs expenses) | [02](llm_logs/02_compare_november_december.md) |
+| 3 | "Identify unusual transactions" then "Why was the biggest one flagged?" | Q1: `detect_unusual_transactions`. Q2: **no tools**: answered from the earlier tool result carried in the history | [03](llm_logs/03_unusual_transactions_with_follow_up.md) |
+| 4 | "Find recurring payments" then "How much am I spending on subscriptions per month?" | Q1: `detect_recurring_payments` → `generate_chart` (**failed**: wrong column, error named the valid columns) → `generate_chart` (fixed). Q2: `detect_recurring_payments` → `generate_chart` → `search_transactions` → `generate_chart` | [04](llm_logs/04_recurring_payments_and_subscriptions.md) |
+
+Example 4 shows the error handling: the tool returned `INVALID_CHART_CONFIG` with the message *"Series data_key
+'estimated_monthly_cost' is not a column of dataset_001: ['merchant', 'frequency', …, 'monthly_cost', …]"*, and the
+model's next call gave the reason *"Visualize recurring payments by monthly cost using correct column name"*.
+
+To record your own log, ask questions in the chat, then run (from `backend/`):
+
+```powershell
+.venv\Scripts\python scripts\export_llm_log.py --latest ..\llm_logs\05_my_example.md "Example 5: my question"
 ```
 
 ## Setup

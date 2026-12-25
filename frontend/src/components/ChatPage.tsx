@@ -37,13 +37,23 @@ const STATUS_BADGE: Record<string, { cls: string; icon: typeof CheckCircle2; tex
   unable_to_answer: { cls: "bg-red-50 text-red-700", icon: XCircle, text: "Unable to answer" },
 };
 
+const LLM_DECISION_TEXT: Record<string, string> = {
+  tool_call: "decided to call tools",
+  final_response: "wrote the final answer",
+  clarification: "asked a clarifying question",
+  unable_to_answer: "could not answer",
+  malformed_response: "returned an invalid answer (retrying)",
+  refusal: "declined",
+  limit_reached: "hit a limit",
+};
+
 function Trace({ data }: { data: ChatResponse }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   return (
     <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50/60 text-xs">
       <button className="flex w-full items-center gap-1.5 px-3 py-2 text-slate-600" onClick={() => setOpen(!open)}>
         {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-        <Search size={13} /> Investigation trace · {data.iterations} LLM iterations · {data.tool_calls} tool calls · {(data.duration_ms / 1000).toFixed(1)}s · {data.model}
+        <Search size={13} /> Reasoning chain · {data.iterations} LLM iterations · {data.tool_calls} tool calls · {(data.duration_ms / 1000).toFixed(1)}s · {data.model}
       </button>
       {open && (
         <ol className="space-y-1 border-t border-slate-200 px-3 py-2">
@@ -51,20 +61,32 @@ function Trace({ data }: { data: ChatResponse }) {
             <li key={t.step} className="flex gap-2">
               <span className="w-6 shrink-0 text-slate-400">#{t.step}</span>
               {t.kind === "llm" ? (
-                <span className="text-slate-600"><Bot size={12} className="mr-1 inline" />LLM → <b>{t.decision}</b>{t.summary && <span className="text-slate-400"> · {t.summary}</span>} <span className="text-slate-400">({t.duration_ms} ms)</span></span>
+                <span className="text-slate-600">
+                  <Bot size={12} className="mr-1 inline" />LLM call {t.iteration} → <b>{LLM_DECISION_TEXT[t.decision ?? ""] ?? t.decision}</b>
+                  {t.summary && <span className="text-slate-400"> · {t.summary}</span>} <span className="text-slate-400">({t.duration_ms} ms)</span>
+                </span>
               ) : (
-                <details className="min-w-0 flex-1">
-                  <summary className="cursor-pointer">
+                <div className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2 py-1.5">
+                  <div>
                     <Wrench size={12} className="mr-1 inline" />
                     <code className="font-semibold">{t.tool_name}</code> <span className="text-slate-400">{t.execution_id}</span>{" "}
                     <span className={t.status === "success" ? "text-emerald-700" : "text-red-600"}>{t.status}</span>
                     {t.error && <span className="text-red-600"> · {t.error.code}</span>}
-                    {t.summary && <span className="text-slate-400"> → {t.summary}</span>}
                     <span className="text-slate-400"> ({t.duration_ms} ms)</span>
-                  </summary>
-                  <pre className="mt-1 overflow-auto rounded bg-white p-2 text-[11px] text-slate-700">{JSON.stringify(t.arguments, null, 2)}</pre>
-                  {t.error && <p className="text-red-600">{t.error.message}</p>}
-                </details>
+                  </div>
+                  {t.reason && <p className="mt-0.5 italic text-slate-600">Why: {t.reason}</p>}
+                  {t.error && <p className="mt-0.5 text-red-600">{t.error.message}</p>}
+                  <details className="mt-1">
+                    <summary className="cursor-pointer text-slate-500">Arguments</summary>
+                    <pre className="mt-1 max-h-48 overflow-auto rounded bg-slate-50 p-2 text-[11px] text-slate-700">{JSON.stringify(t.arguments, null, 2)}</pre>
+                  </details>
+                  {t.result != null && (
+                    <details className="mt-1">
+                      <summary className="cursor-pointer text-slate-500">Result{t.summary ? ` → ${t.summary}` : ""}</summary>
+                      <pre className="mt-1 max-h-64 overflow-auto rounded bg-slate-50 p-2 text-[11px] text-slate-700">{JSON.stringify(t.result, null, 2)}</pre>
+                    </details>
+                  )}
+                </div>
               )}
             </li>
           ))}

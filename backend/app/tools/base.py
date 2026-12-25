@@ -172,9 +172,19 @@ class ToolSpec:
     func: Callable[[Any, ToolContext], ToolResult]
 
     def definition(self) -> dict[str, Any]:
-        """Provider-neutral tool definition: name, description and a strict JSON Schema for the arguments."""
-        return {"name": self.name, "description": self.description, "parameters": strict_schema(self.args_model)}
+        """Provider-neutral tool definition: name, description and a strict JSON Schema for the arguments.
 
+        Every tool also takes a required `reason`: one sentence from the model on why it is calling the tool.
+        It is shown in the reasoning chain and removed before the tool function runs.
+        """
+        params = strict_schema(self.args_model)
+        params["properties"] = {"reason": REASON_SCHEMA, **params["properties"]}
+        params["required"] = ["reason", *params["required"]]
+        return {"name": self.name, "description": self.description, "parameters": params}
+
+
+REASON_SCHEMA = {"type": "string",
+                 "description": "One short sentence: why you are calling this tool now and what you expect to learn."}
 
 REGISTRY: dict[str, ToolSpec] = {}
 
@@ -213,6 +223,8 @@ def execute_tool(name: str, raw_arguments: str | dict[str, Any], ctx: ToolContex
     args_obj: Any = None
     try:
         args_obj = json.loads(raw_arguments) if isinstance(raw_arguments, str) else raw_arguments
+        if isinstance(args_obj, dict):  # `reason` is for the reasoning chain, not the tool function
+            args_obj = {k: v for k, v in args_obj.items() if k != "reason"}
         args = spec.args_model.model_validate(args_obj)
     except (json.JSONDecodeError, ValidationError, TypeError) as exc:
         msg = exc.errors(include_url=False, include_context=False) if isinstance(exc, ValidationError) else str(exc)

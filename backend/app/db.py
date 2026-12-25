@@ -61,6 +61,17 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 CREATE INDEX IF NOT EXISTS ix_msg_conv ON messages(conversation_id);
 
+-- Full LLM interaction per run (question, model turns with tool calls, tool results, final answer),
+-- resent to the model on follow-up questions.
+CREATE TABLE IF NOT EXISTS transcript (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    conversation_id TEXT NOT NULL,
+    run_id TEXT NOT NULL,
+    message TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_transcript_conv ON transcript(conversation_id);
+
 CREATE TABLE IF NOT EXISTS agent_runs (
     run_id TEXT PRIMARY KEY,
     conversation_id TEXT NOT NULL,

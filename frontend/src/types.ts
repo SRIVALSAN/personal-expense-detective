@@ -157,6 +157,8 @@ export interface TraceStep {
   error: { code: string; message: string } | null;
   duration_ms: number;
   summary: string | null;
+  reason: string | null;
+  result: unknown;
 }
 
 export interface ChatResponse {

@@ -278,6 +278,8 @@ class TraceStep(BaseModel):
     error: ToolError | None = None
     duration_ms: int
     summary: str | None = None
+    reason: str | None = None        # tool steps: the model's stated reason for calling the tool
+    result: Any | None = None        # tool steps: the data the tool returned (long lists shortened for display)
 
 
 class ResolvedEvidence(Evidence):

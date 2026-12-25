@@ -67,6 +67,13 @@ class LLMProvider(ABC):
     def tool_result_message(call: ToolCallRequest, content: str) -> dict[str, Any]:
         return {"role": "tool", "tool_call_id": call.id, "name": call.name, "content": content}
 
+    def serialize_message(self, message: dict[str, Any]) -> str:
+        """JSON for storing a conversation message (providers override this for native SDK objects)."""
+        return json.dumps(message, default=str)
+
+    def deserialize_message(self, data: str) -> dict[str, Any]:
+        return json.loads(data)
+
 
 # --------------------------------------------------------------------------- schema helpers
 
@@ -171,6 +178,19 @@ class GeminiProvider(LLMProvider):
                     contents.append(t.Content(role="model", parts=[t.Part.from_text(text=m["content"])]))
         flush()
         return ("\n\n".join(system) or None), contents
+
+    def serialize_message(self, message: dict[str, Any]) -> str:
+        native = message.get("native")
+        if native is None:
+            return json.dumps(message, default=str)
+        # keep Gemini's own Content (function calls + thought signatures) exactly as returned
+        return json.dumps({**message, "native": None, "native_json": native.model_dump_json(exclude_none=True)})
+
+    def deserialize_message(self, data: str) -> dict[str, Any]:
+        m = json.loads(data)
+        if m.get("native_json"):
+            m["native"] = self.types.Content.model_validate_json(m.pop("native_json"))
+        return m
 
     def _flatten(self, contents: list[Any]) -> list[Any]:
         """Fallback: express function calls/responses as plain text (for calls made without tool declarations)."""

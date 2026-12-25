@@ -116,3 +116,12 @@ def test_errors_are_concise_for_users():
         p.complete(MESSAGES, TOOL_DEFINITIONS, FINAL_SCHEMA, "auto")
     msg = str(ei.value)
     assert msg.startswith("Gemini rate limit") and "details" not in msg and "@type" not in msg
+
+
+def test_native_content_survives_storage_round_trip():
+    p = provider()
+    native = types.Content(role="model", parts=[types.Part(function_call=types.FunctionCall(
+        id="call_1", name="compare_periods", args={"category": "Food"}), thought_signature=b"\x01\x02sig")])
+    msg = {"role": "assistant", "content": None, "native": native}
+    back = p.deserialize_message(p.serialize_message(msg))
+    assert back["native"] == native and back["native"].parts[0].thought_signature == b"\x01\x02sig"

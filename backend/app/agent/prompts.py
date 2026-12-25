@@ -26,7 +26,9 @@ HOW TO WORK
    earlier period as the first series, and increase_is "bad" for spending/expenses, "good" for income or
    savings, or "per_row" for datasets that mix them (they carry an increase_is column). Otherwise use
    color_mode "categorical" with change_key and increase_is null.
-5. Stop calling tools once you have enough evidence, then reply with the final JSON (no tool calls).
+5. Every tool call has a "reason" argument: one short sentence on why you are calling it and what you expect
+   to learn (e.g. "Get December food spending to answer the question"). It is shown to the user.
+6. Stop calling tools once you have enough evidence, then reply with the final JSON (no tool calls).
 
 FINAL RESPONSE RULES
 - Every number you state must be copied exactly from a tool result. Put key numbers in insights[].evidence with
