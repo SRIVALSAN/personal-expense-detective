@@ -8,6 +8,7 @@ import pytest
 _tmp = tempfile.mkdtemp(prefix="expdet_")
 os.environ["DATABASE_PATH"] = str(Path(_tmp) / "test.db")
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["LOG_DIR"] = str(Path(_tmp) / "logs")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app import db  # noqa: E402

@@ -210,3 +210,24 @@ AgentEngine ──► Gemini (function declarations, mode=VALIDATED + response_j
   the preview.
 - Only the Gemini provider is implemented. To add another, subclass `LLMProvider` in `agent/llm_provider.py` and register it in `get_provider`.
 - The agent gives observations based on your data. It is not a licensed financial adviser.
+
+## Logs
+
+Everything the backend does is written to **`backend/logs/`**, created on first start:
+
+| File | What's in it |
+|---|---|
+| `app.log` | Readable log of the server: startup settings, every HTTP request with status and timing, uploads, each agent run with its model calls and tool calls, warnings and errors |
+| `errors.log` | Warnings and errors only: failed requests, rejected uploads, tool errors, Gemini API problems, startup failures such as "address already in use" |
+| `agent.jsonl` | One JSON object per line for each agent event (`run_started`, `llm_call`, `tool_execution`, `run_finished`), including tool arguments, token counts and timings. Easy to search, or load with `pandas.read_json("agent.jsonl", lines=True)` |
+
+Each file rolls over at 5 MB and keeps 5 old copies (`app.log.1`, `app.log.2`, …). Change this with `LOG_DIR`,
+`LOG_LEVEL`, `LOG_MAX_MB` and `LOG_BACKUP_COUNT` in `backend/.env`. API keys are never logged, and the folder is
+git-ignored. The same agent data is also kept in the SQLite database and served at `/api/logs/runs`.
+
+To follow the log live while the backend runs:
+
+```powershell
+Get-Content backend\logs\app.log -Wait -Tail 20
+```
+

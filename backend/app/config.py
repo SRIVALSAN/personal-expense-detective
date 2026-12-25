@@ -32,6 +32,10 @@ class Settings(BaseSettings):
 
     currency: str = "INR"
     database_path: str = "data/expense_detective.db"
+    log_dir: str = "logs"
+    log_level: str = "INFO"
+    log_max_mb: int = Field(5, ge=1, le=500)
+    log_backup_count: int = Field(5, ge=0, le=50)
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     @property
@@ -49,6 +53,11 @@ class Settings(BaseSettings):
     @property
     def db_file(self) -> Path:
         p = Path(self.database_path)
+        return p if p.is_absolute() else BACKEND_DIR / p
+
+    @property
+    def log_path(self) -> Path:
+        p = Path(self.log_dir)
         return p if p.is_absolute() else BACKEND_DIR / p
 
     @property

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -11,6 +12,10 @@ from typing import Any, Iterator
 from .config import get_settings
 
 _lock = threading.RLock()
+
+from .logging_setup import log_event
+
+_log = logging.getLogger("expense_detective.agent")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS uploads (
@@ -123,6 +128,8 @@ def init_db() -> None:
 
 
 def log_agent_run(run_id: str, conversation_id: str, question: str) -> None:
+    log_event("run_started", run_id=run_id, conversation_id=conversation_id, question=question)
+    _log.info("Agent run %s started: %s", run_id, question[:200])
     with get_conn() as c:
         c.execute(
             "INSERT INTO agent_runs(run_id, conversation_id, question, created_at) VALUES (?,?,?,?)",
@@ -131,6 +138,11 @@ def log_agent_run(run_id: str, conversation_id: str, question: str) -> None:
 
 
 def finish_agent_run(run_id: str, outcome: str, iterations: int, tool_calls: int, duration_ms: int, error: str | None) -> None:
+    log_event("run_finished", run_id=run_id, outcome=outcome, iterations=iterations, tool_calls=tool_calls,
+              duration_ms=duration_ms, error=error)
+    (_log.warning if error else _log.info)(
+        "Agent run %s finished: %s, %d LLM calls, %d tool calls, %d ms%s", run_id, outcome, iterations, tool_calls,
+        duration_ms, f", error: {error}" if error else "")
     with get_conn() as c:
         c.execute(
             "UPDATE agent_runs SET outcome=?, iterations=?, tool_calls=?, duration_ms=?, error=? WHERE run_id=?",
@@ -140,6 +152,10 @@ def finish_agent_run(run_id: str, outcome: str, iterations: int, tool_calls: int
 
 def log_llm_call(run_id: str, iteration: int, model: str, decision: str, finish_reason: str | None,
                  prompt_tokens: int | None, completion_tokens: int | None, duration_ms: int) -> None:
+    log_event("llm_call", run_id=run_id, iteration=iteration, model=model, decision=decision,
+              finish_reason=finish_reason, prompt_tokens=prompt_tokens, completion_tokens=completion_tokens,
+              duration_ms=duration_ms)
+    _log.info("  LLM call %d (%s): %s, %d ms", iteration, model, decision, duration_ms)
     with get_conn() as c:
         c.execute(
             "INSERT INTO llm_calls(run_id, iteration, model, decision, finish_reason, prompt_tokens, completion_tokens,"
@@ -150,6 +166,10 @@ def log_llm_call(run_id: str, iteration: int, model: str, decision: str, finish_
 
 def log_tool_execution(execution_id: str, run_id: str, tool_name: str, arguments: Any, status: str,
                        error_code: str | None, duration_ms: int) -> None:
+    log_event("tool_execution", run_id=run_id, execution_id=execution_id, tool_name=tool_name,
+              arguments=arguments, status=status, error_code=error_code, duration_ms=duration_ms)
+    (_log.warning if status != "success" else _log.info)(
+        "  Tool %s %s: %s%s, %d ms", execution_id, tool_name, status, f" ({error_code})" if error_code else "", duration_ms)
     with get_conn() as c:
         c.execute(
             "INSERT OR REPLACE INTO tool_executions(execution_id, run_id, tool_name, arguments, status, error_code,"

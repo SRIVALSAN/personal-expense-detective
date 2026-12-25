@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from typing import Annotated
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 
@@ -14,19 +15,37 @@ from .agent import AgentEngine, LLMProviderError, get_provider
 from .config import get_settings
 from .dashboard import DashboardResponse, build_dashboard
 from .data_store import clear_all_transactions, load_transactions
+from .logging_setup import setup_logging
 from .ingestion import SAMPLE_TEMPLATE, IngestionError, build_preview, commit_preview
 from .schemas import ChatRequest, ChatResponse, CommitRequest, CommitResult, PreviewResponse
 from .tools import REGISTRY
 
-logging.basicConfig(level=logging.INFO)
 settings = get_settings()
+setup_logging()
+log = logging.getLogger("expense_detective.api")
 app = FastAPI(title="Personal Expense Detective API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list, allow_methods=["*"], allow_headers=["*"])
+
+
+@app.middleware("http")
+async def _log_requests(request: Request, call_next):
+    start = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        log.exception("%s %s failed", request.method, request.url.path)
+        raise
+    ms = (time.perf_counter() - start) * 1000
+    (log.warning if response.status_code >= 400 else log.info)(
+        "%s %s -> %d (%.0f ms)", request.method, request.url.path, response.status_code, ms)
+    return response
 
 
 @app.on_event("startup")
 def _startup() -> None:
     db.init_db()
+    log.info("Backend started: provider=%s model=%s key_configured=%s database=%s logs=%s", settings.llm_provider,
+             settings.llm_model, settings.llm_configured, settings.db_file, settings.log_path)
 
 
 @app.get("/api/health")
@@ -55,14 +74,18 @@ async def upload_preview(files: Annotated[list[UploadFile], File()], column_mapp
         payload = [(f.filename or "upload.csv", await f.read()) for f in files]
         return build_preview(payload, mapping)
     except (IngestionError, json.JSONDecodeError) as exc:
+        log.warning("Upload preview rejected: %s", exc)
         raise HTTPException(400, str(exc)) from exc
 
 
 @app.post("/api/upload/commit", response_model=CommitResult)
 def upload_commit(req: CommitRequest) -> CommitResult:
     try:
-        return commit_preview(req.preview_token)
+        result = commit_preview(req.preview_token)
+        log.info("Upload committed: %s", result.model_dump_json(exclude_none=True)[:500])
+        return result
     except IngestionError as exc:
+        log.warning("Upload commit rejected: %s", exc)
         raise HTTPException(400, str(exc)) from exc
 
 
@@ -102,6 +125,7 @@ def chat(req: ChatRequest) -> ChatResponse:
     try:
         provider = get_provider(settings)
     except LLMProviderError as exc:
+        log.error("LLM provider unavailable: %s", exc)
         raise HTTPException(503, str(exc)) from exc
     return AgentEngine(settings, provider).run(req.message.strip(), req.conversation_id)
 
