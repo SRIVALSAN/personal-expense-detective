@@ -4,7 +4,7 @@ import { api } from "../api";
 import type { CommitResult, PreviewResponse } from "../types";
 import { money } from "../format";
 
-const TARGET_FIELDS = ["transaction_id", "date", "description", "amount", "type", "category", "account", "merchant", "balance", "debit_amount", "credit_amount"];
+const TARGET_FIELDS = ["date", "description", "debit_amount", "credit_amount", "category", "merchant", "account", "transaction_id", "amount", "type"];
 const REQUIRED = new Set(["date", "description"]);
 
 const STATUS_STYLE: Record<string, string> = {
@@ -102,7 +102,7 @@ export default function UploadPage({ onImported, transactionCount }: { onImporte
       >
         <UploadCloud className="text-slate-400" size={36} />
         <p className="font-medium">Drag & drop CSV files here, or click to browse</p>
-        <p className="text-xs text-slate-500">Required: date, description, amount, type (DEBIT/CREDIT) · Optional: transaction_id, category, account, merchant, balance</p>
+        <p className="text-xs text-slate-500">Required: date, description, and a debit (money out) or credit (money in) amount on each row · Optional: category, merchant, account</p>
         <input ref={inputRef} type="file" accept=".csv,text/csv" multiple hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
       </div>
 

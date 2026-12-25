@@ -127,13 +127,31 @@ cd backend
 | `AGENT_HISTORY_TURNS` | 6 | Previous Q&A turns sent as follow-up context |
 | `CURRENCY` | `INR` | Display and metadata currency |
 
+## CSV format
+
+Each row needs a date, a description, and **one amount: in the `debit` column (money out) or the `credit` column
+(money in)**. No running balance is needed. Category, merchant and account are optional; a missing category is
+inferred from the description.
+
+```csv
+date,description,debit,credit,category,merchant,account
+2026-12-01,Swiggy Order,450,,Food,Swiggy,HDFC
+2026-12-02,Salary Credit,,85000,Salary,Employer,HDFC
+2026-12-03,Electricity Bill,2200,,Utilities,KSEB,HDFC
+```
+
+Download this template from the Upload page (**Sample template**). Bank exports with other headers are mapped
+automatically, e.g. `Withdrawal Amt` / `Deposit Amt` (see `sample_data/alt_format_bank_export.csv`), and you can
+adjust the mapping in the preview. A single `amount` column with a `type` column (DEBIT/CREDIT), or a signed
+amount, is also accepted. Dates may be YYYY-MM-DD, DD/MM/YYYY and other common formats.
+
 ## Data conventions
 
 **Sign convention.** `amount` is always stored as a **positive** number, rounded half-up to **2 decimal places**.
-The `type` column (`DEBIT` = money out, `CREDIT` = money in) carries the direction. A derived
+The direction is stored as `type` (`DEBIT` = money out, `CREDIT` = money in), taken from whether the amount was in
+the debit or credit column. A derived
 `signed_amount` is `+amount` for credits and `−amount` for debits. If a file has no type column, the sign of the
-amount decides the type (negative means DEBIT), and the preview shows a warning. Separate debit and credit
-columns are merged.
+amount decides the type (negative means DEBIT), and the preview shows a warning.
 
 **Flow classification** (`classification.py`):
 

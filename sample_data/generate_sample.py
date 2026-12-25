@@ -1,4 +1,4 @@
-"""Generate deterministic demo data: Sep-Dec 2026 transactions with salary, bills, subscriptions,
+"""Generate deterministic demo data: 1 Sep - 25 Dec 2026 transactions with salary, bills, subscriptions,
 refunds, transfers and a few outliers. Also writes an 'alternative format' bank export to demo column mapping.
 
     python sample_data/generate_sample.py
@@ -12,7 +12,7 @@ from pathlib import Path
 
 random.seed(42)
 OUT = Path(__file__).resolve().parent
-START, END = date(2026, 9, 1), date(2026, 12, 22)
+START, END = date(2026, 9, 1), date(2026, 12, 25)
 
 rows: list[dict] = []
 
@@ -70,23 +70,27 @@ add(date(2026, 12, 16), "Credit card payment", 45000, "DEBIT", "Transfer", "ICIC
 add(date(2026, 12, 19), "Swiggy Order - party", 6200, "DEBIT", "Food", "Swiggy", "ICICI Card")
 add(date(2026, 12, 20), "Freelance payment received", 15000, "CREDIT", "Income", "Client XYZ")
 add(date(2026, 12, 21), "Refund - Swiggy cancelled order", 450, "CREDIT", "Refund", "Swiggy", "ICICI Card")
+add(date(2026, 12, 24), "Christmas gifts - Amazon", 4850, "DEBIT", "Shopping", "Amazon", "ICICI Card")
+add(date(2026, 12, 24), "Christmas cake - bakery", 1250, "DEBIT", "Food", "Bakery", "ICICI Card")
+add(date(2026, 12, 25), "Christmas dinner - restaurant", 3400, "DEBIT", "Food", "Restaurant", "ICICI Card")
 
 rows.sort(key=lambda r: (r["date"], r["description"]))
+# Same simple format as the template: one debit (money out) or credit (money in) amount per row, no balance.
 with (OUT / "sample_transactions.csv").open("w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=["transaction_id", "date", "description", "amount", "type", "category", "account", "merchant", "balance"])
+    w = csv.DictWriter(f, fieldnames=["date", "description", "debit", "credit", "category", "merchant", "account"])
     w.writeheader()
-    bal = 60000.0
-    for i, r in enumerate(rows, start=1):
-        bal += r["amount"] if r["type"] == "CREDIT" else -r["amount"]
-        w.writerow({"transaction_id": f"T{i:04d}", **{**r, "date": r["date"].isoformat()}, "balance": round(bal, 2)})
+    for r in rows:
+        w.writerow({"date": r["date"].isoformat(), "description": r["description"],
+                    "debit": r["amount"] if r["type"] == "DEBIT" else "", "credit": r["amount"] if r["type"] == "CREDIT" else "",
+                    "category": r["category"], "merchant": r["merchant"], "account": r["account"]})
 
-# Alternative bank export: different headers, DD/MM/YYYY dates, split withdrawal/deposit columns, no category.
+# Alternative bank export: different headers, DD/MM/YYYY dates, withdrawal/deposit columns, no category.
 with (OUT / "alt_format_bank_export.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    w.writerow(["Txn Date", "Narration", "Withdrawal Amt", "Deposit Amt", "Closing Balance"])
+    w.writerow(["Txn Date", "Narration", "Withdrawal Amt", "Deposit Amt"])
     for r in [(date(2026, 12, 22), "UPI/ZOMATO/order 88123", 540, ""), (date(2026, 12, 22), "NEFT SALARY BONUS ACME", "", 20000),
               (date(2026, 12, 22), "POS STARBUCKS MG ROAD", 380, ""), (date(2026, 12, 22), "UPI/REFUND/MYNTRA RETURN", "", 1299),
               (date(2026, 12, 22), "ATM CASH WDL", 3000, "")]:
-        w.writerow([r[0].strftime("%d/%m/%Y"), r[1], r[2], r[3], ""])
+        w.writerow([r[0].strftime("%d/%m/%Y"), r[1], r[2], r[3]])
 
 print(f"Wrote {len(rows)} transactions to sample_transactions.csv and alt_format_bank_export.csv")

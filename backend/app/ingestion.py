@@ -228,7 +228,7 @@ def parse_file(filename: str, content: bytes, override: dict[str, str] | None) -
     missing_required = [f for f in ("date", "description") if f not in mapping]
     has_amount = "amount" in mapping or "debit_amount" in mapping or "credit_amount" in mapping
     if not has_amount:
-        missing_required.append("amount")
+        missing_required.append("debit and/or credit (amount)")
     if missing_required:
         preview = FilePreview(filename=filename, total_rows=len(frame), detected_date_format=None,
                               column_mapping=mapping, unmapped_columns=unmapped, source_columns=headers,
@@ -238,8 +238,6 @@ def parse_file(filename: str, content: bytes, override: dict[str, str] | None) -
     type_mode = "column" if "type" in mapping else ("split" if ("debit_amount" in mapping or "credit_amount" in mapping) else "sign")
     if type_mode == "sign":
         warnings.append(f"{filename}: no 'type' column found — DEBIT/CREDIT inferred from the amount sign (negative = DEBIT).")
-    elif type_mode == "split":
-        warnings.append(f"{filename}: separate debit/credit amount columns detected and combined.")
 
     fmt, rate, notes = detect_date_format(frame[mapping["date"]].tolist())
     warnings.extend(f"{filename}: {n}" for n in notes)
@@ -341,7 +339,7 @@ def parse_file(filename: str, content: bytes, override: dict[str, str] | None) -
 
     if inferred_categories:
         warnings.append(f"{filename}: {inferred_categories} row(s) had no category; categories were inferred from descriptions where possible.")
-    missing_optional = [c for c in ("transaction_id", "category", "account", "merchant", "balance") if c not in mapping]
+    missing_optional = [c for c in ("category", "account", "merchant") if c not in mapping]
     preview = FilePreview(filename=filename, total_rows=len(frame), detected_date_format=fmt, column_mapping=mapping,
                           unmapped_columns=unmapped, source_columns=headers, missing_required_columns=[],
                           missing_optional_columns=missing_optional)

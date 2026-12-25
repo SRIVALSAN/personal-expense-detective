@@ -127,7 +127,7 @@ def test_follow_up_carries_full_past_interaction_and_trace_shows_reason_and_resu
     r1 = AgentEngine(settings(), p1).run("Give me a summary", None)
     tool_step = next(t for t in r1.trace if t.kind == "tool")
     assert tool_step.reason == "Need overall totals"
-    assert tool_step.result["transaction_count"] == 203  # real tool output shown in the chain
+    assert tool_step.result["transaction_count"] == 208  # real tool output shown in the chain
     assert "reason" not in (tool_step.arguments or {})  # stripped before the tool ran
 
     p2 = ScriptedProvider([json.dumps({**final, "summary": "follow-up"})])
@@ -138,5 +138,5 @@ def test_follow_up_carries_full_past_interaction_and_trace_shows_reason_and_resu
     assert roles == ["system", "user", "assistant", "tool", "assistant", "user"]
     assert sent[1]["content"] == "Give me a summary" and sent[-1]["content"] == "And what about December?"
     assert sent[2]["tool_calls"][0]["function"]["name"] == "get_transaction_summary"
-    assert json.loads(sent[3]["content"])["data"]["transaction_count"] == 203
+    assert json.loads(sent[3]["content"])["data"]["transaction_count"] == 208
     assert json.loads(sent[4]["content"])["summary"] == "ok"
